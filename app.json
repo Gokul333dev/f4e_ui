@@ -20,7 +20,7 @@
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.anonymous.v2"
-    },
+    }, 
     "web": {
       "output": "server",
       "favicon": "./assets/images/favicon.png"
@@ -33,6 +33,12 @@
           "backgroundColor": "#151F52",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Fix4Ever uses your location to find your pickup address and provide doorstep repair services."
         }
       ]
     ],

@@ -1,13 +1,25 @@
+import { usePathname } from 'expo-router';
 import { TabList, TabSlot, TabTrigger, Tabs } from 'expo-router/ui';
+import { StyleSheet } from 'react-native';
 
 import { BottomNav, NavItem } from './bottom-nav';
 
+/**
+ * Routes that take over the whole screen. The floating tab bar is hidden while any
+ * of these is active so focused flows (e.g. the new request wizard) own the bottom
+ * edge without the bar competing with their primary button.
+ */
+const FULL_SCREEN_ROUTES = new Set(['/new']);
+
 export default function AppTabs() {
+  const pathname = usePathname();
+  const isFullScreen = FULL_SCREEN_ROUTES.has(pathname);
+
   return (
     <Tabs>
       <TabSlot />
       <TabList asChild>
-        <BottomNav>
+        <BottomNav style={isFullScreen ? styles.hidden : undefined}>
           <TabTrigger name="home" href="/" asChild>
             <NavItem ios="house" android="home" label="Home" />
           </TabTrigger>
@@ -28,3 +40,9 @@ export default function AppTabs() {
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  hidden: {
+    display: 'none',
+  },
+});
